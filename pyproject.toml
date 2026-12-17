@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stem-split-qa"
+version = "0.1.0"
+description = "Zero-dependency Python + FFmpeg CLI for auditing 4-stem audio separation quality (vocals, drums, bass, other) and rendering clipping-safe custom WAV mixes."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "yixiao" }
+]
+keywords = [
+  "audio",
+  "stem-splitter",
+  "source-separation",
+  "music-information-retrieval",
+  "ffmpeg",
+  "wav",
+  "audio-qa",
+  "demucs"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Sound/Audio :: Analysis"
+]
+
+[project.scripts]
+stem-split-qa = "stem_split_qa.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
