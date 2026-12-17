@@ -44,9 +44,9 @@ stem-split-qa audit \
   --other other.mp3
 ```
 
-![Alineación automática del retardo MP3 en la prueba nula](assets/01-null-test-mp3-delay.png)
+![Alineación automática del retardo MP3 en la prueba nula](assets/01-null-test-mp3-delay.svg)
 
-![Huella espectral y anchura estéreo Mid/Side por stem](assets/02-four-stem-energy-stereo-map.png)
+![Huella espectral y anchura estéreo Mid/Side por stem](assets/02-four-stem-energy-stereo-map.svg)
 
 ### 3. Mezcla personalizada en WAV con protección contra clipping (`mix`)
 Combina los 4 stems en coma flotante de 32 bits, comprueba el pico real de toda la canción y aplica atenuación uniforme solo si supera el techo configurado (por defecto `-1.0 dBFS`):
@@ -58,7 +58,7 @@ stem-split-qa mix \
   -o drumless-playalong.wav
 ```
 
-![Protección de headroom frente a suma directa con clipping](assets/03-headroom-guard-comparison.png)
+![Protección de headroom frente a suma directa con clipping](assets/03-headroom-guard-comparison.svg)
 
 Presets incluidos: `full`, `instrumental`, `acapella`, `drumless`, `bassless`, `harmony-guide`, `rhythm-section`. Todos aceptan ajustes manuales con `--vocals-gain`, `--drums-gain`, `--bass-gain`, `--other-gain` y salida `--json`.
 
