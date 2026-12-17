@@ -66,7 +66,7 @@ Reconstruction Null Test (sum(4 stems) vs original):
   Aligned result:      Residual -30.58 dBFS | Reconstruction SNR 18.4 dB | Energy ratio 0.9178
 ```
 
-![Null-Test Trap: MP3 Encoder Padding Before vs After Lag Alignment](assets/01-null-test-mp3-delay.png)
+![Null-Test Trap: MP3 Encoder Padding Before vs After Lag Alignment](assets/01-null-test-mp3-delay.svg)
 
 **What is actually happening here:**
 - When separated stems are re-encoded to MP3 (LAME), the encoder prepends a standard **1,105-sample (`25.06 ms` at 44.1 kHz)** delay.
@@ -77,7 +77,7 @@ Reconstruction Null Test (sum(4 stems) vs original):
 
 ### 2. Per-Stem Spectral Footprint & Stereo Field Width
 
-![Real 4-Stem Spectral Footprint and Mid/Side Stereo Geometry](assets/02-four-stem-energy-stereo-map.png)
+![Real 4-Stem Spectral Footprint and Mid/Side Stereo Geometry](assets/02-four-stem-energy-stereo-map.svg)
 
 Looking at the numbers side by side immediately explains three common listening surprises:
 1. **`bass` (`99.7% Mid`) and `drums` (`99.2% Mid`) sit dead-center**, which is why classic Mid-Side (`L − R`) vocal removers destroy kick and bass whenever they try to cancel a centered vocal.
@@ -136,7 +136,7 @@ Headroom Guard:     Raw peak 1.69 dBFS -> Final peak -1.0 dBFS (attenuation -2.6
 Final RMS:          -17.19 dBFS
 ```
 
-![Headroom Guard: Naive Hot Sum vs Peak-Protected 16-bit WAV](assets/03-headroom-guard-comparison.png)
+![Headroom Guard: Naive Hot Sum vs Peak-Protected 16-bit WAV](assets/03-headroom-guard-comparison.svg)
 
 ---
 
