@@ -1,0 +1,15 @@
+[package]
+name = "stem-split-qa"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency Rust CLI and library to audit PCM WAV loudness, digital clipping, stereo correlation, and stem-separation readiness."
+license = "MIT"
+readme = "README.md"
+homepage = "https://vocalremover.one"
+repository = "https://github.com/vocalremover-one/stem-split-qa"
+documentation = "https://docs.rs/stem-split-qa"
+keywords = ["audio", "wav", "stem-splitter", "loudness", "dsp"]
+categories = ["command-line-utilities", "multimedia::audio"]
+include = ["src/**", "Cargo.toml", "LICENSE", "README.md"]
+
+[dependencies]
