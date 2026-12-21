@@ -1,0 +1,18 @@
+site_name: stem-split-qa Documentation
+site_description: Zero-dependency multi-language CLI (Python, Go, Rust) and GitHub Action for auditing 4-stem audio separation quality, WAV clipping, stereo correlation, and lag-aligned null tests.
+site_url: https://stem-split-qa.readthedocs.io/
+repo_url: https://github.com/vocalremover-one/stem-split-qa
+repo_name: vocalremover-one/stem-split-qa
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: deep purple
+      accent: indigo
+
+nav:
+  - Overview: index.md
+  - Track Readiness & Clipping: track-readiness.md
+  - 4-Stem Null Test & MP3 Delay: null-test-mp3-delay.md
+  - GitHub Action & Multi-Language CLI: cli-and-action.md

@@ -1,0 +1,48 @@
+name: "Stem Split & Audio QA"
+description: "Audit 4-stem audio separation, WAV clipping, stereo correlation, and loudness in CI."
+author: "vocalremover-one"
+branding:
+  icon: "music"
+  color: "purple"
+
+inputs:
+  command:
+    description: "CLI subcommand to run: inspect or audit."
+    required: true
+    default: "inspect"
+  path:
+    description: "Audio file path (for inspect) or original track path (for audit)."
+    required: true
+  stems-dir:
+    description: "Directory containing vocals/drums/bass/other stems (required when command=audit)."
+    required: false
+    default: ""
+  json:
+    description: "Emit machine-readable JSON output (true/false)."
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Run stem-split-qa
+      shell: bash
+      env:
+        QA_CMD: ${{ inputs.command }}
+        QA_PATH: ${{ inputs.path }}
+        QA_STEMS: ${{ inputs.stems-dir }}
+        QA_JSON: ${{ inputs.json }}
+      run: |
+        ARGS=("$QA_CMD" "$QA_PATH")
+        if [ "$QA_CMD" = "audit" ] && [ -n "$QA_STEMS" ]; then
+          ARGS+=(--stems-dir "$QA_STEMS")
+        fi
+        if [ "$QA_JSON" = "true" ]; then
+          ARGS+=(--json)
+        fi
+        PYTHONPATH="${{ github.action_path }}/src" python -m stem_split_qa.cli "${ARGS[@]}"
