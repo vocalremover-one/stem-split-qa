@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vocalremover-one/stem-split-qa",
+  "title": "Stem Split QA MCP",
+  "description": "Offline MCP server auditing 4-stem audio separation, MP3 delay null tests, clipping, and phase.",
+  "repository": {
+    "url": "https://github.com/vocalremover-one/stem-split-qa",
+    "source": "github"
+  },
+  "version": "0.1.2",
+  "websiteUrl": "https://vocalremover.one/",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "stem-split-qa",
+      "version": "0.1.2",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
