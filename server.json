@@ -11,9 +11,9 @@
   "websiteUrl": "https://vocalremover.one/",
   "packages": [
     {
-      "registryType": "pypi",
-      "identifier": "stem-split-qa",
-      "version": "0.1.2",
+      "registryType": "mcpb",
+      "identifier": "https://github.com/vocalremover-one/stem-split-qa/releases/download/v0.1.2/stem-split-qa-0.1.2.mcpb",
+      "fileSha256": "2047b9658081dc78c571a334443b5096bb026b5a91e7fe22b5866524f191e6f7",
       "transport": {
         "type": "stdio"
       }
