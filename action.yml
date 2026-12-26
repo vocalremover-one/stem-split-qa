@@ -1,5 +1,5 @@
 name: "Stem Split & Audio QA"
-description: "Audit 4-stem audio separation, WAV clipping, stereo correlation, and loudness in CI."
+description: "Audit 4-stem audio separation, MP3 delay null tests, WAV clipping, stereo correlation, and loudness in CI."
 author: "vocalremover-one"
 branding:
   icon: "music"
@@ -11,12 +11,16 @@ inputs:
     required: true
     default: "inspect"
   path:
-    description: "Audio file path (for inspect) or original track path (for audit)."
+    description: "Audio/video file path (for inspect) or original full-mix track path (for audit)."
     required: true
   stems-dir:
     description: "Directory containing vocals/drums/bass/other stems (required when command=audit)."
     required: false
     default: ""
+  max-seconds:
+    description: "Maximum seconds to analyze (0 = full track)."
+    required: false
+    default: "60"
   json:
     description: "Emit machine-readable JSON output (true/false)."
     required: false
@@ -36,13 +40,42 @@ runs:
         QA_CMD: ${{ inputs.command }}
         QA_PATH: ${{ inputs.path }}
         QA_STEMS: ${{ inputs.stems-dir }}
+        QA_MAX_SEC: ${{ inputs.max-seconds }}
         QA_JSON: ${{ inputs.json }}
       run: |
-        ARGS=("$QA_CMD" "$QA_PATH")
-        if [ "$QA_CMD" = "audit" ] && [ -n "$QA_STEMS" ]; then
-          ARGS+=(--stems-dir "$QA_STEMS")
+        set -euo pipefail
+        if [ "$QA_CMD" = "inspect" ]; then
+          ARGS=("inspect" "$QA_PATH" "--max-seconds" "$QA_MAX_SEC")
+        elif [ "$QA_CMD" = "audit" ]; then
+          if [ -z "$QA_STEMS" ]; then
+            echo "::error::stems-dir input is required when command=audit"
+            exit 1
+          fi
+          find_stem() {
+            local stem="$1"
+            for ext in wav mp3 flac m4a ogg; do
+              if [ -f "$QA_STEMS/${stem}.${ext}" ]; then
+                echo "$QA_STEMS/${stem}.${ext}"
+                return 0
+              fi
+            done
+            echo "::error::Missing ${stem} stem file in $QA_STEMS" >&2
+            exit 1
+          }
+          ARGS=(
+            "audit"
+            "--original" "$QA_PATH"
+            "--vocals" "$(find_stem vocals)"
+            "--drums" "$(find_stem drums)"
+            "--bass" "$(find_stem bass)"
+            "--other" "$(find_stem other)"
+            "--max-seconds" "$QA_MAX_SEC"
+          )
+        else
+          echo "::error::Unsupported command '$QA_CMD' (expected 'inspect' or 'audit')"
+          exit 1
         fi
         if [ "$QA_JSON" = "true" ]; then
           ARGS+=(--json)
         fi
-        PYTHONPATH="${{ github.action_path }}/src" python -m stem_split_qa.cli "${ARGS[@]}"
+        PYTHONPATH="${{ github.action_path }}/src" python3 -m stem_split_qa.cli "${ARGS[@]}"
