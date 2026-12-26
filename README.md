@@ -1,5 +1,7 @@
 # stem-split-qa
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25512922.svg)](https://doi.org/10.5281/zenodo.25512922) [![PyPI](https://img.shields.io/pypi/v/stem-split-qa.svg)](https://pypi.org/project/stem-split-qa/) [![Crates.io](https://img.shields.io/crates/v/stem-split-qa.svg)](https://crates.io/crates/stem-split-qa) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 English | [Español](./README.es.md)
 
 A zero-dependency Python + FFmpeg CLI for auditing **4-stem audio separation** (`vocals`, `drums`, `bass`, `other`) before you drop the stems into a DAW, DJ deck, or practice loop — and for rendering clipping-safe custom 16-bit PCM WAV mixes.
@@ -177,13 +179,42 @@ Notes accumulated from running real mixes through 4-stem separation and auditing
 
 ---
 
+## MCP Server (Claude Code / Cursor / Claude Desktop)
+
+`stem-split-qa` includes a zero-dependency, read-only stdio **Model Context Protocol (MCP)** server (`mcp/server.py` or `stem-split-qa-mcp` from PyPI) exposing three offline audio QA tools:
+
+- `inspect_audio_track` — pre-separation readiness score, peak/RMS/crest, Mid/Side stereo geometry, and 4-band energy balance.
+- `audit_four_stems` — 4-stem null test with automatic LAME MP3 encoder-delay alignment (`~1,105 samples / 25 ms`) and bleed probes.
+- `inspect_wav_headers_and_clipping` — pure-Python stdlib WAV batch audit (no FFmpeg required) for sample-rate/frame drift, clipping, DC offset, and stereo phase.
+
+```json
+{
+  "mcpServers": {
+    "stem-split-qa": {
+      "command": "uvx",
+      "args": ["--from", "stem-split-qa", "stem-split-qa-mcp"]
+    }
+  }
+}
+```
+
+## GitHub Action (CI Audio QA)
+
+```yaml
+- uses: vocalremover-one/stem-split-qa@v0.1.2
+  with:
+    command: inspect
+    path: ./fixtures/mix.wav
+    json: "true"
+```
+
 ## Tests
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-The test suite synthesizes a stereo 4-stem fixture with an injected `1,543-sample` (`35 ms`) codec delay and verifies `inspect`, lag-aligned `audit` recovery, and headroom-guarded `mix` clipping prevention end-to-end.
+The test suite synthesizes a stereo 4-stem fixture with an injected `1,543-sample` (`35 ms`) codec delay and verifies `inspect`, lag-aligned `audit` recovery, headroom-guarded `mix` clipping prevention, and the stdio MCP JSON-RPC server end-to-end.
 
 ## Related Online Tool
 
@@ -192,3 +223,5 @@ If you want to run browser-based 4-stem separation (`Vocals`, `Drums`, `Bass`, `
 ## License
 
 MIT
+
+<!-- mcp-name: io.github.vocalremover-one/stem-split-qa -->
